@@ -38,6 +38,7 @@ void replaceWord(char line[LINE_MAX + 1], char word[FIELD_MAX + 1], char placeho
                 tempLine[length] = word[n];
                 length++;
             }
+            //Updates i after placeholer has been replaced
             i = i + (placeholderlen - 1);
         }
         else {

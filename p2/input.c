@@ -31,7 +31,8 @@ void readWord(char word[FIELD_MAX + 1])
             exit(102);
         }
         // Checks if the input being read are valid characters
-        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '-' || c == ' ' || c == '\'')) {
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || 
+            (c >= 'A' && c <= 'Z') || c == '-' || c == ' ' || c == '\'')) {
             exit(102);
         }
         word[idx] = c; 
@@ -55,7 +56,7 @@ bool readLine( char line [LINE_MAX + 1] )
     char character = ' ';
     while ((character = getchar()) != -1) {
         // Checks if end of line has been reached 
-        if (idx >= LINE_MAX || character == '\n') {
+        if (character == '\n') {
             // Sets index to null terminator
             line[idx] = '\0'; 
             return true;
