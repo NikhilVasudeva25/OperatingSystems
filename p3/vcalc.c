@@ -19,8 +19,12 @@
 /** Optional, output-file argument. */
 #define OUTPUT_ARG 2
 
+/** Represents the possible variables names (a-z) which will be stored with a value in the store array */
+#define ALPHABET 26
+
 /** Global long array that represents the values of variables read from input (a-z)*/
-long store[27] = {0};
+long store[ALPHABET] = {0};
+
 /**
     This method is responsible for telling the user of the program how to use the 
     command line application
@@ -249,7 +253,7 @@ bool parseStatement(int stmtNum, FILE *input, FILE *output)
 int main(int numArguments, char *array[]) 
 {
     // Checks for valid number of arguments
-    if (numArguments < 2 || numArguments > 3) {
+    if (numArguments < INPUT_ARG) {
         // Calls usage function 
         usage();
     }
