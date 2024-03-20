@@ -17,7 +17,7 @@
 /**
     Skips white space until it hits a character in the file. 
     @param input A pointer to the file that input characters are being read from
-    @return ascii value of the character read in after skipping white space 
+    @return ascii value of the character read in after skipping white space     
 */
 int skipWhitespace(FILE *input);
 /**
