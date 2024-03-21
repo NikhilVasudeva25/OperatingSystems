@@ -12,3 +12,6 @@ clean:
 	rm -f input.o
 	rm -f inventory.o
 	rm -f vinyl.o
+	rm -f vinyl
+	rm -f inventory
+	rm -f input

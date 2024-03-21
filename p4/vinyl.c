@@ -237,6 +237,8 @@ int main(int arguments, char *argumentArray[])
         printf("cmd> ");
         // If end of file is reached
         if((numMatches = scanf("%s", command)) == EOF) {
+            // Free order
+            free(order);
             // Free the inventory
             freeInventory(inventory);
             return EXIT_SUCCESS;
