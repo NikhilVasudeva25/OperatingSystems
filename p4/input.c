@@ -9,6 +9,7 @@
 /**
     The readLine function reads a single line of input from an input stream and returns it as a string in dynamically allocated memory
     @param fp A pointer to the file that is being read from
+    @return character array of the line read from record input
 */
 char *readLine(FILE *fp) 
 {

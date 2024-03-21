@@ -226,7 +226,8 @@ void listRecords(Inventory *inventory, bool (*test) (Record const *record, char 
     @param str A pointer to the string that will be tested (not actually used because just returns true)
     @return true
 */
-bool trueFunc(Record const *record, char const *str) {
+bool trueFunc(Record const *record, char const *str) 
+{
     return true;
 }
 
@@ -237,7 +238,8 @@ bool trueFunc(Record const *record, char const *str) {
     @param str The string that the record's genre is being compared to for the test function parameter in listRecords
     @return true or false depending on whether genre input string is equal to record's genre
 */
-bool checkGenre(Record const *record, char const *str) {
+bool checkGenre(Record const *record, char const *str) 
+{
     // If the records genre is the same as the string input one
     if(strcmp(record->genre, str) == 0) {
         return true;
