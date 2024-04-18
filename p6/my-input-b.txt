@@ -1,0 +1,14 @@
+set a 5
+get a
+plus a 10
+plus a 5.0
+set a
+set a 5.0
+get a
+plus a 5
+set a "hello"
+plus a 5
+set a "   hello"
+set a "bud
+set a bud
+remove hello

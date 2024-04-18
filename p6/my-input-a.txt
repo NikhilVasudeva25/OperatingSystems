@@ -1,0 +1,29 @@
+remove a
+get a
+set a 5
+set b 5.0
+set c "hello"
+set d   
+size
+set ! "!start"
+set ~ "~end"
+get a
+get !
+get ~
+remove !
+remove ~
+get a
+set a 6
+get a
+get b
+get c
+get x
+get a garbage
+plus a 2
+plus b 1.0
+plus c "world"
+remove a
+remove b
+remove c
+remove garbage
+quit
