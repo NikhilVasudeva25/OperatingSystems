@@ -139,7 +139,7 @@ int main()
                 }
                 // If there is still input after "get [key]". This is also invalid
                 else {
-                    printf("%s\n", input + 4);
+                    printf("%s\n", input +  NUMCHARACTERSSET);
                     printf("invalid");
                     printf("\n");
                 }
@@ -149,7 +149,7 @@ int main()
             if(strcmp(command, "plus") == 0) {
                 printf("plus ");
                 // Check for key and value after plus input
-                if(sscanf(input + NUMCHARACTERSSET + 1, "%100s %99s", key, value) == 2) {
+                if(sscanf(input + NUMCHARACTERSSET + 1, "%100s %99s", key, value) == PARAMETERNUMBERCHECKER) {
                     // Current value of the key
                     Value *current = mapGet(m, key);
                     // Temp value that will be added to current
@@ -159,17 +159,19 @@ int main()
                         // If value is double
                         if((temp = parseInteger(value)) == NULL) {
                             temp = parseDouble(value);
-                            // Add current and temp together
-                            current->plus(current, temp);
-                            printf("%s ", key);
-                            // Call toString of value
-                            char *tempVal = temp->toString(temp);
-                            printf("%s\n", tempVal);
-                            printf("\n");
-                            // Free tempVal value pointer
-                            free(tempVal);
-                            // free temp pointer
-                            temp->destroy(temp);
+                            if(temp != NULL) {
+                                // Add current and temp together
+                                current->plus(current, temp);
+                                printf("%s ", key);
+                                // Call toString of value
+                                char *tempVal = temp->toString(temp);
+                                printf("%s\n", tempVal);
+                                printf("\n");
+                                // Free tempVal value pointer
+                                free(tempVal);
+                                // free temp pointer
+                                temp->destroy(temp);
+                            }
                         }
                         else {
                             // This block of code is used if value is integer

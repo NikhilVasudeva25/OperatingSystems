@@ -191,17 +191,21 @@ Value *parseDouble( char const *str )
     double dval;
 
     // If a value was not scanned return NULL
-    sscanf(str, " %lf %c", &dval, &buffer);
-    // Dynamically Allocate space for DoubleValue
-    DoubleValue *temp = (DoubleValue *)malloc(sizeof(DoubleValue));
-    // Initialize struct's methods and fields
-    temp->destroy = doubleDestroy;
-    temp->val = dval;
-    temp->toString = doubleToString;
-    temp->plus = doublePlus;
+    if(sscanf(str, " %lf %c", &dval, &buffer) == 1) {
+        // Dynamically Allocate space for DoubleValue
+        DoubleValue *temp = (DoubleValue *)malloc(sizeof(DoubleValue));
+        // Initialize struct's methods and fields
+        temp->destroy = doubleDestroy;
+        temp->val = dval;
+        temp->toString = doubleToString;
+        temp->plus = doublePlus;
 
-    // Return as pointer to the superclass
-    return (Value *)temp;
+        // Return as pointer to the superclass
+        return (Value *)temp;
+    }
+    else {
+        return NULL;
+    }
 }
 
 /**
@@ -265,6 +269,10 @@ Value *parseString( char const *str )
     // Buffer for String (1024 character string)
     char buffer[BUFFERSIZE] = "";
     const char *temp = str;
+    // Skip lead white space
+    while (isspace((unsigned char)*temp)) {
+        temp++;
+    }
     // If temp is equal to quotes
     if (*temp == '"') {
       // Go over quote

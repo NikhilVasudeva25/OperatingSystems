@@ -8,7 +8,6 @@ get a
 plus a 5
 set a "hello"
 plus a 5
-set a "   hello"
 set a "bud
 set a bud
 remove hello
